@@ -5,3 +5,4 @@ A multi-file interactive web application built collaboratively using Git feature
 | USN | Name | Branch | Module Owned |
 | :--- | :--- | :--- | :--- |
 | 1HC25CS064 | Ruthvik K | `feature-ruthvik` | `index.html` (Command Center Layout & KPI Grid) & Integration |
+| 1HC25CS051 | Nishanth M | `feature-nishanth` | `about.html` (Team & Git Architecture Page) |
