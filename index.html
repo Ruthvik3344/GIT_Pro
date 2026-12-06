@@ -3,59 +3,65 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GIT_Pro | Collaborative Sprint Command Center</title>
+  <title>GIT_Pro — Sprint Command Center</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <span class="badge">v2.0</span>
+      <span class="badge">v1.0</span>
       <h1>GIT_Pro <span>Sprint Command Center</span></h1>
     </div>
     <nav class="nav-links">
       <a href="index.html" class="active">Dashboard</a>
-      <a href="about.html">Team &amp; Git Graph</a>
-      <button id="themeToggle" class="btn-ghost" title="Switch Theme">☀️ / 🌙</button>
+      <a href="about.html">Team & Git Graph</a>
+      <button id="themeToggle" class="btn-ghost" title="Toggle Theme">🌓 Theme</button>
     </nav>
   </header>
 
   <main class="container">
-    <section class="kpi-grid">
+    <!-- KPI Summary Row -->
+    <section class="kpi-grid" aria-label="Sprint Metrics">
       <div class="kpi-card">
-        <span class="kpi-label">Total Sprint Tasks</span>
-        <strong id="kpiTotal">0</strong>
+        <p class="kpi-label">Total Sprint Tasks</p>
+        <h2 id="totalTasks">0</h2>
       </div>
       <div class="kpi-card">
-        <span class="kpi-label">Completion Rate</span>
-        <strong id="kpiDone">0%</strong>
+        <p class="kpi-label">Completion Rate</p>
+        <h2 id="completionRate">0%</h2>
       </div>
       <div class="kpi-card">
-        <span class="kpi-label">High Priority</span>
-        <strong id="kpiHigh" class="accent-red">0</strong>
+        <p class="kpi-label">High Priority</p>
+        <h2 id="highPriorityCount" class="accent-red">0</h2>
       </div>
       <div class="kpi-card">
-        <span class="kpi-label">Active Branches</span>
-        <strong class="accent-blue">4 / 4</strong>
+        <p class="kpi-label">Active Branches</p>
+        <h2 class="accent-blue">4 / 4</h2>
       </div>
     </section>
 
-    <section class="panel composer">
-      <input type="text" id="taskInput" placeholder="Describe a task or feature (e.g., Resolve README merge conflict)..." />
-      <select id="ownerSelect">
-        <option value="Ruthvik K (member-1)">Ruthvik K (member-1)</option>
-        <option value="Rabiya M (member-2)">Rabiya M (member-2)</option>
-        <option value="Tejashwini S (member-3)">Tejashwini S (member-3)</option>
-        <option value="Nishanth M (member-4)">Nishanth M (member-4)</option>
-      </select>
-      <select id="prioritySelect">
-        <option value="High">High Priority</option>
-        <option value="Medium" selected>Medium Priority</option>
-        <option value="Low">Low Priority</option>
-      </select>
-      <input type="date" id="dueDateInput" />
-      <button id="addBtn" class="btn-primary">+ Add Task</button>
+    <!-- Task Creation Form -->
+    <section class="panel">
+      <h3>Assign New Sprint Task</h3>
+      <form id="taskForm" class="task-form">
+        <input type="text" id="taskTitle" placeholder="Task title (e.g., Resolve README merge conflict)" required />
+        <select id="taskAssignee" required>
+          <option value="Ruthvik">Ruthvik (feature-ruthvik)</option>
+          <option value="Rabiya">Rabiya (feature-rabiya)</option>
+          <option value="Tejashwini">Tejashwini (feature-tejashwini)</option>
+          <option value="Nishanth">Nishanth (feature-nishanth)</option>
+        </select>
+        <select id="taskPriority">
+          <option value="High">High Priority</option>
+          <option value="Medium" selected>Medium Priority</option>
+          <option value="Low">Low Priority</option>
+        </select>
+        <input type="date" id="taskDue" required />
+        <button type="submit" class="btn-primary">+ Add Task</button>
+      </form>
     </section>
 
+    <!-- Filter, Search, Import & Export Bar -->
     <section class="toolbar">
       <div class="filter-group">
         <button class="filter-btn active" data-filter="all">All</button>
@@ -64,12 +70,19 @@
       </div>
       <div class="search-export">
         <input type="text" id="searchInput" placeholder="Search tasks or member..." />
+        <input type="file" id="importFile" accept=".json" style="display: none;" />
+        <button id="importBtn" class="btn-ghost">Import JSON</button>
         <button id="exportBtn" class="btn-ghost">Export JSON</button>
       </div>
     </section>
 
-    <section id="taskBoard" class="task-board"></section>
+    <!-- Interactive Task Board -->
+    <section id="taskBoard" class="task-grid" aria-live="polite"></section>
   </main>
+
+  <footer class="footer">
+    <p>GIT_Pro Collaborative Mini-Project • Built with Git Feature Branching & Deterministic Conflict Resolution</p>
+  </footer>
 
   <script src="app.js"></script>
 </body>
